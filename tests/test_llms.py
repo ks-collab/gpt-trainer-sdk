@@ -75,8 +75,8 @@ def test_is_valid_model():
 
 
 def test_model_cost():
-    assert gpt_trainer.model_cost("gpt-5-8k") == 10
-    assert gpt_trainer.model_cost("claude-4.5-sonnet-128k") == 264
+    assert gpt_trainer.model_cost("gpt-5.6-terra-8k") == 12
+    assert gpt_trainer.model_cost("claude-5.5-sonnet-128k") == 176
 
 
 @pytest.mark.incur_costs

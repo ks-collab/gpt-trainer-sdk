@@ -20,10 +20,10 @@ def test_update_agent_model(gpt_trainer: GPTTrainer, chatbot: Chatbot):
     updated_agent = gpt_trainer.update_agent(
         agents[0].uuid,
         AgentUpdateOptions(
-            model="gpt-5-16k",
+            model="gpt-5.6-terra-16k",
         ),
     )
-    assert updated_agent.meta.model == "gpt-5-16k", "Expected model to be updated"
+    assert updated_agent.meta.model == "gpt-5.6-terra-16k", "Expected model to be updated"
 
 
 def test_update_agent_data_source(gpt_trainer: GPTTrainer, chatbot: Chatbot):
@@ -57,7 +57,7 @@ def test_update_agent_data_source(gpt_trainer: GPTTrainer, chatbot: Chatbot):
             data_source_uuids=[doc_1.uuid],
             use_all_sources=False,
             # use a fast, cheap model
-            model="gpt-5-nano-16k"
+            model="gpt-5.6-luna-16k"
         ),
     )
     assert updated_agent.data_source_uuids == [

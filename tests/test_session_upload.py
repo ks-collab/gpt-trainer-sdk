@@ -34,7 +34,7 @@ gpt_trainer = GPTTrainer(
 
 @pytest.mark.incur_costs
 def test_chat_session_file_upload(gpt_trainer: GPTTrainer, chatbot: Chatbot):
-    """Test chat session file upload, multiple uploads, and document-too-long error"""
+    """Test chat session file upload, document-too-long error, and multiple uploads"""
 
 
     # configure agent for file upload (need larger context)
@@ -102,7 +102,7 @@ The blue Bostitch stapler found a new home in the supply cabinet, where it would
     message_response = gpt_trainer.send_message(session.uuid, "Who took the stapler?", session_document_uuids=[session_document_uuid])
     assert "The uploaded file(s) are too long, please reduce the length and try again." in message_response.response
 
-    # expect a too many documents to cause different error
+    # earlier documents that no longer fit are left out, so the session keeps working
     # Times 16 is just enough to fit in context if alone, but combined with previous documents will exceed token limit
     long_file_content = TEST_DOCUMENT_CONTENT * 16 
     file_bytes = long_file_content.encode('utf-8')
@@ -110,7 +110,7 @@ The blue Bostitch stapler found a new home in the supply cabinet, where it would
     session_document = gpt_trainer.upload_session_document(file=file_obj, filename="long_test_file.txt")
     session_document_uuid = session_document["uuid"]
     message_response = gpt_trainer.send_message(session.uuid, "Who took the stapler?", session_document_uuids=[session_document_uuid])
-    assert "The uploaded file(s) are too long, please reduce the length and try again, or start a new chat session." in message_response.response
+    assert "Bob" in message_response.response
 
     # a message afterwards should still work
     message_response = gpt_trainer.send_message(session.uuid, "Who took the stapler?")
@@ -222,7 +222,7 @@ def test_chat_session_file_upload_any_llm(gpt_trainer: GPTTrainer, chatbot: Chat
     """Session file upload should work with any LLM, not just 4o"""
     
     MODELS_TO_TEST = [
-        "gpt-5-nano-16k",
+        "gpt-5.6-luna-16k",
         "gemini-2.5-flash-lite-16k",
         "claude-4.5-haiku-16k",
     ]
