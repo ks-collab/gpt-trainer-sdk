@@ -29,7 +29,7 @@ def test_tool_function_lifecycle(gpt_trainer: GPTTrainer, chatbot: Chatbot):
         AgentUpdateOptions(
             name="Todos fetcher",
             prompt="Help the user fetch todos. You have access to tool functions to complete this. Interpret the user's query and call the appropriate function.",
-            model="gpt-5-mini-4k",
+            model="gpt-5.6-luna-4k",
         ),
     )
 
@@ -153,7 +153,7 @@ def test_patch_verb(gpt_trainer: GPTTrainer, chatbot: Chatbot):
         AgentUpdateOptions(
             name="Task Manager",
             prompt="Help the user manage tasks, such as creating a task or updating the status of a task. You have access to tool functions to complete this. Interpret the user's query and call the appropriate function.",
-            model="gpt-5-mini-4k",
+            model="gpt-5.6-luna-4k",
         ),
     )
 

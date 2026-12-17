@@ -19,7 +19,7 @@ def test_chat_token_info(gpt_trainer: GPTTrainer, chatbot: Chatbot):
         agents[0].uuid,
         AgentUpdateOptions(
             # use a fast, cheap model
-            model="gpt-5-nano-16k"
+            model="gpt-5.6-luna-16k"
         ),
     )
 
